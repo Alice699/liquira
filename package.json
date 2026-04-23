@@ -1,0 +1,43 @@
+{
+  "name": "liquira",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=20 <24"
+  },
+  "scripts": {
+    "dev": "node scripts/check-node.js && next build && next start",
+    "dev:watch": "node scripts/check-node.js && next dev",
+    "dev:turbo": "next dev --turbopack",
+    "build": "node scripts/check-node.js && next build",
+    "start": "node scripts/check-node.js && next start",
+    "preview": "npm run build && npm run start",
+    "preview:reset": "npm run clean && npm run preview",
+    "clean": "node -e \"const fs=require('fs'); for (const p of ['.next','tsconfig.tsbuildinfo']) fs.rmSync(p,{recursive:true,force:true});\"",
+    "dev:reset": "npm run clean && npm run dev",
+    "dev:reset:windows": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/dev-reset.ps1",
+    "dev:doctor": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/dev-reset.ps1 -NoStart",
+    "typecheck": "node scripts/check-node.js && next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@circle-fin/adapter-viem-v2": "latest",
+    "@circle-fin/app-kit": "latest",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.511.0",
+    "next": "^15.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^3.3.0",
+    "viem": "^2.23.2",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2"
+  }
+}
